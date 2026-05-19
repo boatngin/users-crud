@@ -1,0 +1,92 @@
+<div class="flex min-h-screen bg-gray-100">
+  <aside class="w-64 bg-white border-r">
+    <div class="p-6 text-2xl font-bold">YOURLOGO</div>
+
+    <nav class="px-4 space-y-2">
+      <div class="bg-blue-50 text-blue-600 px-4 py-3 rounded-lg font-medium">Dashboard</div>
+
+      <div class="text-gray-500 px-4 py-3">Users</div>
+
+      <div class="text-gray-500 px-4 py-3">Documents</div>
+
+      <div class="text-gray-500 px-4 py-3">Photos</div>
+
+      <div class="text-gray-500 px-4 py-3">Message</div>
+
+      <div class="text-gray-500 px-4 py-3">Setting</div>
+    </nav>
+  </aside>
+
+  <main class="flex-1 p-8">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-800">Users Dashboard</h1>
+
+        <p class="text-gray-500 mt-1">Manage users</p>
+      </div>
+
+      <button
+        (click)="openModal()"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg"
+      >
+        Add User +
+      </button>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm mt-8 overflow-hidden">
+      <table class="w-full">
+        <thead class="bg-gray-100 text-gray-600">
+          <tr>
+            <th class="text-left p-4">Name</th>
+
+            <th class="text-left p-4">Email</th>
+
+            <th class="text-left p-4">Role</th>
+
+            <th class="text-left p-4">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (user of users; track user.id) {
+            <tr class="border-b">
+              <td class="p-4">{{ user.fname }} {{ user.lname }}</td>
+
+              <td class="p-4">
+                {{ user.email }}
+              </td>
+
+              <td class="p-4">
+                <span class="bg-blue-600 text-white text-xs px-3 py-1 rounded-full">
+                  {{ user.roleId == '1' ? 'admin' : 'employee' }}
+                </span>
+              </td>
+
+              <td class="p-4 flex gap-3">
+                <button class="bg-amber-400 rounded-lg p-2 text-white" (click)="editUser(user)">
+                  edit
+                </button>
+
+                <button class="bg-red-600 rounded-lg p-2 text-white" (click)="deleteUser(user.id)">
+                  delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="text-center p-8 text-gray-400">No users found</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+@if (showModal) {
+  <app-add-user-modal
+    [editData]="selectedUser"
+    (close)="closeModal()"
+    (saved)="loadUsers()"
+  ></app-add-user-modal>
+}
